@@ -17,5 +17,21 @@ A Python command-line tool that converts multiple image files—including HEIC p
 
 ## Usage Example
 
-```bash
-python3 main.py 3024x4032 /my/image/folder/IMG_751*
+```powershell
+cd <path root>
+
+$env_path = "scripts\.venv"
+uv venv $env_path --python python3.11 --allow-existing
+. "$env_path\Scripts\Activate.ps1"
+
+# Verify environment
+python --version
+(Get-Command python).Source
+
+# Install dependencies
+uv pip install -r scripts\requirements.txt
+
+python \scripts\main.py 3024x4032 "C:/my/image/folder/IMG_751*"
+
+deactivate
+```
